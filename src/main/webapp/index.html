@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Murach's Java Servlets and JSP</title>
+	<link rel="stylesheet" href="styles/survey.css">
+</head>
+<body>
+	<form action="survey" method="post">
+		<div class="form-card">
+		<!-- tham số ẩn giúp servlet biết action -->
+		<input type="hidden" name="action" value="add">
+		<!-- 	Đường dẫn URL (Servlet hoặc JSP) sẽ xử lý dữ liệu khi form được submit.  -->
+		<!-- 	Ở đây form gửi dữ liệu đến Servlet có mapping /survey. -->
+		
+			<h1>📃 Survey Form</h1>
+			<p class="lead">If you have a moment, we'd appreciate it if you would fill out this survey.</p>
+			
+			<h2>Your Information:</h2>
+			<div class="form-grid">
+				<label for="firstName">First Name:</label>
+				<input id="firstName" type="text" name="firstName" required> 
+				<!-- 	Tên biến được gửi lên server (Servlet sẽ lấy request.getParameter("firstname")) -->
+				<label for="lastName">Last Name:</label>
+				<input id="lastName" type="text" name="lastName" required>
+				<label for="email">Email:</label>
+				<input id="email" type="text" name="email" required>
+				
+				<label>Gender:</label>
+                <div class="options-row">
+                    <label class="option">
+                    <input type="radio" name="gender" value="Male" checked> Male
+                    </label>
+                    <label class="option">
+                    <input type="radio" name="gender" value="Female"> Female
+                    </label>
+                    <label class="option">
+                     <input type="radio" name="gender" value="Other"> Other
+                    </label>
+                </div>
+                
+				<label for="dob" >Date of birth:</label>
+				<input id="dob" type="date" name="dob" required>
+			</div>
+			
+			<h2>How did you hear about us?</h2>
+			<div class="options-row">
+				<label class="option">
+					<input type="radio" name="heardFrom" value="Search Engine" checked>Search Engine
+				</label>
+				<label class="option">
+					<input type="radio" name="heardFrom" value="Word of mouth">Word of mouth
+				</label>
+				<label class="option">
+					<input type="radio" name="heardFrom" value="Social Media">Social Media
+				</label>
+				<label class="option">
+					<input type="radio" name="heardFrom" value="Other">Other
+				</label>
+				<!-- 	Các radio có cùng name thì chỉ được chọn một (tạo nhóm). -->
+			</div>
+			
+			<h2>Would you like updates on new CDs and offers?</h2>
+			<div class="options-row">
+				<label class="option">
+					<input type="checkbox" name="wantsUpdates" value="wantsUpdates" checked>YES, I'd like that.
+				</label>
+				<label class="option">
+					<input type="checkbox" name="emailOK" value="emailOK">YES, please send me email announcements.
+				</label>
+			</div>
+			
+			<h2>Optional Information:</h2>
+			<div class="form-grid">
+				<label for="comments">Comments:</label>
+				<textarea id="comments" name="comments" rows="3" cols="50" placeholder="Your feedback is here..."></textarea>
+				
+				<label for="contactVia">Please contact me by:</label>
+				<select id="contactVia" name="contactVia">
+					<option value="Both" selected>Email or postal mail</option>
+					<option value="Email">Email only</option>
+					<option value="Postal Email">Postal email only</option>
+				</select>
+			</div>
+			
+	 		<div class="actions">
+				<input type="submit" value="Submit">
+			</div>
+		<!-- 	type="submit" → Nút gửi form. Khi click, form gửi dữ liệu đến action="survey". -->
+		</form>
+	</div>
+</body>
+</html>
